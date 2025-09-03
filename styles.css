@@ -1,0 +1,111 @@
+:root {
+  --bg1: #0b0b10;
+  --bg2: #12122a;
+  --card: rgba(24,24,40,.55);
+  --card-border: rgba(190,200,255,.10);
+  --fg: #e9ecff;
+  --muted: #a8b0d0;
+  --accent: #7c3aed;
+  --accent-2: #22d3ee;
+  --good: #4ade80;
+  --bad: #ef4444;
+  --radius: 16px;
+  --shadow: 0 10px 40px rgba(0,0,0,.45);
+}
+
+/* animated gradient bg */
+body {
+  margin: 0;
+  min-height: 100svh;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  color: var(--fg);
+  background: radial-gradient(1200px 800px at 20% -10%, #1a1a33 0%, #0b0b10 60%),
+              radial-gradient(1000px 600px at 120% 120%, #1b243f 0%, #0b0b10 70%);
+  display: grid;
+  place-items: center;
+}
+
+.wrap {
+  position: relative;
+  width: min(92vw, 960px);
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  background: #111;
+}
+
+video, canvas {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+}
+
+.mirror { transform: scaleX(-1); }
+
+/* floating UI container (injected by ui.js) */
+.app-ui {
+  position: absolute; left: 12px; top: 12px; z-index: 10;
+  display: flex; gap: 8px; align-items: center; flex-wrap: wrap;
+  background: rgba(0,0,0,.45);
+  border: 1px solid var(--card-border);
+  backdrop-filter: blur(6px);
+  padding: 8px 10px;
+  border-radius: 12px;
+}
+
+.app-ui button {
+  appearance: none; border: 0;
+  padding: 8px 12px; border-radius: 10px;
+  color: #0b0b0b; font-weight: 700; cursor: pointer;
+}
+
+.btn-start { background: var(--good); }
+.btn-stop  { background: var(--bad);  color: #fff; }
+.btn-toggle{ background: #a78bfa; }
+.btn-debug { background: #60a5fa; }
+.ui-status { font-size: 12px; color: var(--muted); margin-left: 6px; }
+
+/* HUD bar (FPS + hands) */
+.hud {
+  position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%);
+  z-index: 10;
+  display: flex; gap: 10px; align-items: center;
+  background: rgba(0,0,0,.45);
+  border: 1px solid var(--card-border);
+  padding: 8px 12px; border-radius: 999px;
+  font-size: 12px; color: var(--fg);
+}
+.hud .dot { width: 8px; height: 8px; border-radius: 50%; }
+.hud .dot.ok { background: var(--good); }
+.hud .dot.bad{ background: var(--bad); }
+
+/* Debug panel (collapsible) */
+.panel {
+  position: absolute; right: 12px; top: 12px; z-index: 10;
+  width: 280px; max-width: 36vw;
+  background: var(--card); border: 1px solid var(--card-border);
+  backdrop-filter: blur(6px); border-radius: 12px; padding: 12px;
+  font-size: 12px; line-height: 1.35;
+}
+.panel h3 { margin: 0 0 8px; font-size: 13px; opacity: .9; }
+.panel .row { display: flex; justify-content: space-between; margin: 4px 0; }
+.panel .tog { display:flex; align-items:center; gap:8px; margin-top:8px; }
+.panel .log { margin-top: 8px; padding: 8px; background: rgba(255,255,255,.05);
+  border-radius: 8px; height: 90px; overflow: auto; white-space: pre-wrap;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.panel .collapse { position:absolute; right:8px; top:8px; background:transparent; color:#cbd5ff; border:0; cursor:pointer; }
+
+.gaze-dot {
+  position: fixed; left: 50vw; top: 50vh;
+  width: 18px; height: 18px; border-radius: 50%;
+  background: white; mix-blend-mode: difference;
+  pointer-events: none; z-index: 9999;
+  transform: translate(-50%, -50%);
+}
+
+/* hand canvas sits above other layers but not mirrored via CSS */
+#handFx { pointer-events: none; z-index: 6; }
+#fx     { pointer-events: none; z-index: 5; }
+#output { z-index: 4; }
+#video  { z-index: 1; }
